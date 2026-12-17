@@ -1,0 +1,136 @@
+.pilot-tools {
+  position: relative;
+  flex: none;
+}
+.pilot-tools > div:first-child {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  display: flex;
+  height: 46px;
+  align-items: center;
+}
+.pilot-tools > div:first-child button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  min-height: 36px;
+  font-size: 14px;
+}
+.pilot-tools .model-trigger {
+  max-width: calc(100% - 102px);
+}
+.pilot-tools:has(.model-panel) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.copilot:has(.model-panel) .pilot-history {
+  display: none;
+}
+.pilot-history {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.pilot-history > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dce3eb;
+  padding: 7px 0;
+}
+.pilot-history button {
+  text-align: left;
+  min-width: 0;
+  min-height: 36px;
+  font-size: 14px;
+}
+.pilot-history button:first-child {
+  flex: 1;
+}
+.pilot-history button[aria-current="true"],
+.pilot-tools button[aria-expanded="true"] {
+  color: #174bb7;
+  background: #eef5ff;
+}
+.pilot-history button strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pilot-history p {
+  margin-top: 22px;
+  text-align: center;
+  color: #50637a;
+}
+.pilot-md {
+  white-space: normal;
+  line-height: 1.7;
+}
+.pilot-md :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 800;
+  font-size: 1.08em;
+  margin-top: 1em;
+}
+.pilot-md ul,
+.pilot-md ol {
+  padding-left: 1.4em;
+  list-style: disc;
+  margin: 0.65em 0;
+}
+.pilot-md ol {
+  list-style: decimal;
+}
+.pilot-md li + li {
+  margin-top: 0.35em;
+}
+.pilot-md li::marker {
+  color: #2563eb;
+}
+.pilot-md a {
+  color: #174bb7;
+  text-decoration: underline;
+}
+.pilot-md blockquote {
+  border-left: 3px solid #86adeb;
+  padding-left: 0.8em;
+  color: #445773;
+}
+.pilot-md pre,
+.pilot-md table {
+  display: block;
+  overflow: auto;
+  max-width: 100%;
+  margin-block: 10px;
+}
+.pilot-md pre,
+.pilot-md code {
+  background: #f2f6fb;
+  padding: 2px 4px;
+}
+.pilot-md pre {
+  padding: 12px;
+}
+.pilot-md :is(th, td) {
+  padding: 5px 8px;
+  border: 1px solid #ccd9e8;
+}
+.pilot-intro {
+  display: grid;
+  gap: 6px;
+  margin-top: 28px;
+}
+.pilot-intro strong {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+.copilot .pilot-intro button {
+  text-align: left;
+  min-height: 42px;
+  border-radius: 0;
+  border-bottom: 1px solid #dce3eb;
+  color: #174bb7;
+}

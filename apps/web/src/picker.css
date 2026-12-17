@@ -1,0 +1,146 @@
+.model-picker {
+  margin: 12px 0;
+  font-size: 14px;
+  min-height: 0;
+}
+.model-picker button {
+  border-radius: 0;
+  padding: 5px 8px;
+}
+.model-trigger,
+.model-heading,
+.model-options > button,
+.effort,
+.model-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.model-trigger {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline-start: auto;
+  border-block: 1px solid #dce1e7;
+  justify-content: flex-end;
+  min-height: 46px;
+}
+.model-trigger span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.model-trigger svg {
+  flex: none;
+}
+.model-trigger[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.copilot:has(.model-panel) :is(article, footer) {
+  display: none;
+}
+.copilot:has(.model-panel) {
+  overflow-y: auto;
+}
+.model-picker:has(.model-panel) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 355px;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+.model-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding-top: 10px;
+}
+.model-heading,
+.model-options > button {
+  justify-content: space-between;
+}
+.model-heading strong {
+  font-size: 19px;
+}
+.model-caption {
+  color: #1752bc;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.providers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 14px 0 12px;
+  border-bottom: 1px solid #cbd3dc;
+}
+.providers [aria-pressed="true"] {
+  outline: 2px solid #225dcd;
+  outline-offset: -2px;
+  color: #1746a8;
+  background: #f6faff;
+}
+.model-search {
+  color: #617089;
+  border: 1px solid #cbd3dc;
+  padding: 0 10px;
+  margin-bottom: 8px;
+}
+.model-search input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  outline: none;
+  color: #142a47;
+}
+.model-search:focus-within {
+  outline: 2px solid #2563eb;
+}
+.model-options {
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: #a2afc0 transparent;
+}
+.model-options > button {
+  width: 100%;
+  min-height: 42px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.model-options > button[aria-pressed="true"] {
+  background: #edf4ff;
+  color: #1746a8;
+}
+.model-options > button:focus-visible {
+  outline-offset: -2px;
+}
+.model-options p {
+  padding: 10px;
+  color: #556178;
+}
+.effort {
+  border-top: 1px solid #dce1e7;
+  padding-top: 14px;
+  white-space: nowrap;
+  margin-top: 8px;
+}
+.effort input,
+.effort small {
+  flex: 1;
+  min-width: 0;
+  accent-color: #2359c7;
+}
+.effort output {
+  color: #1746a8;
+  min-width: 2em;
+  text-align: center;
+}
+.effort button {
+  border: 1px solid #b7c6d9;
+  color: #154dad;
+  padding-inline: 12px;
+}
+.effort button:disabled {
+  opacity: 0.45;
+}

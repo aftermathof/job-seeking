@@ -1,0 +1,118 @@
+.record-view {
+  width: min(840px, 92vw);
+  max-width: none;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: #fff;
+  color: #172030;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px #0d223533;
+  font-weight: 400;
+  line-height: 1.75;
+}
+.record-view::backdrop {
+  background: #10274359;
+  backdrop-filter: blur(9px);
+}
+.record-view section {
+  display: flex;
+  flex-direction: column;
+  max-height: 86dvh;
+}
+.record-view header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px clamp(16px, 4vw, 44px);
+  border-bottom: 1px solid #dce3eb;
+}
+.record-view header span {
+  margin-right: auto;
+  font-weight: 800;
+}
+.record-view header i {
+  font: italic 22px "Instrument Serif";
+  color: #2563eb;
+  margin-left: 6px;
+}
+.record-view button {
+  min-width: 36px;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+  color: #174bb7;
+}
+.record-view button:disabled {
+  opacity: 0.5;
+}
+.record-view article {
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: 24px clamp(18px, 5vw, 54px) 42px;
+}
+.record-view h1 {
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.4;
+}
+.record-view h2 {
+  font-weight: 800;
+  font-size: 21px;
+  margin: 28px 0 10px;
+}
+.record-view h3 {
+  font-weight: 800;
+  font-size: 19px;
+  color: #174bb7;
+  border-top: 1px solid #cbd8e7;
+  padding-top: 24px;
+  margin: 28px 0 8px;
+}
+.record-view h4 {
+  font-weight: 800;
+  margin-top: 18px;
+}
+.record-view p {
+  margin: 6px 0;
+  white-space: pre-wrap;
+}
+.record-view pre,
+.record-view code {
+  white-space: pre-wrap;
+  font: inherit;
+  word-break: break-word;
+}
+.record-view pre {
+  margin: 6px 0 12px;
+}
+.record-view blockquote {
+  background: #eef5ff;
+  border-left: 3px solid #2563eb;
+  padding: 12px 18px;
+  margin: 16px 0;
+}
+.record-view blockquote.warning {
+  background: #fff6eb;
+  border-color: #f97316;
+}
+.record-view blockquote strong {
+  font-size: 18px;
+}
+.record-table {
+  overflow: auto;
+}
+.record-table table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.record-table :is(th, td) {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid #dce3eb;
+}
+.record-table th {
+  background: #f4f7fb;
+  white-space: nowrap;
+}

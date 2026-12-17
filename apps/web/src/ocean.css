@@ -1,0 +1,614 @@
+.shell-header {
+  background: white;
+  border-bottom: 1px solid #d2dce2;
+}
+.brand b {
+  letter-spacing: -1.2px;
+  font-weight: 800;
+}
+.brand svg {
+  fill: none;
+}
+/* The web header owns dragging and double click in the frameless desktop build. */
+body:has(.desktop-frame) #pake-top-dom {
+  display: none !important;
+}
+.shell-header.desktop-frame {
+  padding: 0 0 0 14px;
+  user-select: none;
+  z-index: 101;
+  column-gap: 18px;
+}
+.desktop-frame .brand {
+  flex: none;
+  margin-right: auto;
+}
+.frame-history, .frame-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.frame-history button, .frame-actions button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #253851;
+  border-radius: 8px;
+}
+.frame-history svg { width: 19px; }
+.frame-history button:disabled { opacity: .32; }
+.frame-actions {
+  padding-left: 12px;
+  border-left: 1px solid #dce4ee;
+}
+.frame-actions button {
+  width: 44px;
+  height: 40px;
+  border-radius: 0;
+}
+.frame-actions svg { width: 15px; stroke-width: 1.7; }
+.frame-actions button:last-child svg { width: 19px; }
+.frame-history button:enabled:hover, .frame-actions button:hover {
+  background: #edf4ff;
+  color: #174ebc;
+}
+.frame-actions button:last-child:hover {
+  background: #c2410c;
+  color: white;
+}
+.desktop-frame button:focus-visible { outline-offset: -3px; }
+@media (min-width: 951px) and (max-width: 1120px) {
+  .shell-header.desktop-frame { column-gap: 10px; }
+  .desktop-frame nav { gap: 0; }
+  .desktop-frame nav a { padding: 0 6px; font-size: 15px; }
+}
+.copilot button,
+.copilot footer,
+.user {
+  border-radius: 0;
+  box-shadow: none;
+}
+.homepage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: white;
+}
+.sea {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: #147296;
+}
+.sea:before,
+.sea:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+.sea:before {
+  background: url(/sea.webp) center/cover;
+  z-index: -2;
+}
+
+.sea:after {
+  background:
+    linear-gradient(110deg, #00345200 5%, #00345228 70%, #06233f44),
+    linear-gradient(0deg, #01274683, transparent 52%),
+    radial-gradient(ellipse 50% 70% at 9% 69%, #0036579c, transparent);
+  z-index: -1;
+}
+.crests {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.crests {
+  z-index: -2;
+}
+.headline {
+  position: absolute;
+  left: 3%;
+  bottom: 4%;
+  color: white;
+  line-height: 1;
+}
+.headline h1 {
+  font:
+    800 min(5.25cqw, 10cqh)/1 "Plus Jakarta Sans",
+    "LXGW WenKai Screen";
+  letter-spacing: -0.046em;
+  margin-left: -0.05em;
+}
+.headline h1 span {
+  font: 400 0.93em "LXGW WenKai Screen";
+  letter-spacing: -0.09em;
+}
+.headline div {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  border-top: 1px solid #ffffff9c;
+  padding-top: 14px;
+  font:
+    400 clamp(11px, 1.04cqw, 16px) "JetBrains Mono",
+    "LXGW WenKai Screen";
+  letter-spacing: 0.02em;
+}
+.headline i {
+  height: 5px;
+  width: 5px;
+  background: #ffad4b;
+}
+
+.island,
+.buoy {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.island {
+  width: min(13.4cqw, 25cqh);
+  z-index: 1;
+}
+.i0 {
+  left: 10%;
+  top: 18%;
+}
+.i1 {
+  left: 30%;
+  top: 72%;
+}
+.i2 {
+  left: 50%;
+  top: 18%;
+}
+.i3 {
+  left: 70%;
+  top: 72%;
+}
+.i4 {
+  left: 90%;
+  top: 18%;
+}
+.voyage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.art {
+  position: relative;
+  filter: drop-shadow(3px 7px 5px #00213473);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.art:before {
+  position: absolute;
+  content: "";
+  inset: 61% -1% 1%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #002640bc 20%,
+    #074b64a6 48%,
+    #71f5ff42 61%,
+    transparent 72%
+  );
+  z-index: -1;
+}
+.art svg {
+  width: 100%;
+  display: block;
+}
+.island:hover .art,
+.island:focus-visible .art {
+  transform: translateY(-6px) scale(1.045);
+}
+.island strong {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: clamp(15px, 1.35cqw, 21px);
+  color: white;
+  text-shadow:
+    0 1px 5px #00233d,
+    0 1px 8px #00233d;
+  line-height: 1.4;
+  border-bottom: 1px solid #ffffff99;
+}
+.island strong svg {
+  filter: drop-shadow(0 1px 2px #012a48);
+}
+.island:hover strong {
+  border-color: #ffb361;
+  color: #ffe5be;
+}
+.island:focus-visible,
+.buoy:focus-within {
+  outline: 2px solid white;
+}
+.buoy {
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.b0 {
+  left: 26%;
+  top: 13%;
+}
+.b1 {
+  left: 43%;
+  top: 87%;
+}
+.b2 {
+  left: 70%;
+  top: 13%;
+}
+.b3 {
+  left: 89%;
+  top: 79%;
+}
+.buoy a {
+  position: relative;
+  width: clamp(36px, 3.6cqw, 57px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.buoy a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 30% 15%,
+    #fffef4 12%,
+    #e4eff2 57%,
+    #659ab9 85%
+  );
+  box-shadow: inset -2px -4px 6px #00304540;
+  mask-image: linear-gradient(black 54%, #000c 63%, #0003 77%, transparent 98%);
+}
+.buoy canvas {
+  position: absolute;
+  width: 256%;
+  max-width: none;
+  left: -78%;
+  height: 160%;
+  top: -20%;
+  pointer-events: none;
+}
+.buoy img {
+  position: relative;
+  width: 55%;
+  height: 55%;
+  object-fit: contain;
+  translate: 0 -23%;
+}
+.buoy b {
+  translate: 0 -35%;
+}
+.fleet {
+  background: white;
+  padding: 0 3%;
+  position: relative;
+}
+.fleetbar,
+.picker,
+.marks,
+.directory,
+.filters,
+.list a {
+  display: flex;
+  align-items: center;
+}
+.fleetbar {
+  min-height: 84px;
+  gap: 2vw;
+  justify-content: space-between;
+}
+.picker,
+.directory {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.picker button {
+  padding: 0 5px;
+}
+.picker button:hover,
+.filters button:hover {
+  color: #2563eb;
+}
+.marks {
+  overflow-x: auto;
+  flex: 1;
+  justify-content: space-between;
+  scrollbar-width: thin;
+}
+.marks a {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  min-width: 40px;
+  height: 52px;
+}
+.marks a:hover,
+.list a:hover {
+  background: #ebf5ff;
+}
+.marks img,
+.list img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+.marks b,
+.list b {
+  font-size: 12px;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+.directory {
+  gap: 9px;
+  background: #2563eb;
+  color: white;
+  padding: 9px 12px;
+}
+.directory span {
+  font: 13px "JetBrains Mono";
+}
+.directory:hover {
+  background: #143e98;
+}
+.browsing .sea {
+  display: none;
+}
+.browsing .fleet {
+  height: 100%;
+  overflow: auto;
+  padding-right: max(6%, 63px);
+}
+.browsing .fleetbar {
+  border-bottom: 1px solid #bdc8d3;
+}
+.fleet input {
+  min-width: 0;
+  flex: 1;
+  max-width: 530px;
+  padding: 10px;
+  border: 1px solid #8798a9;
+}
+.filters {
+  margin: 20px 0;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.filters [aria-pressed="true"] {
+  color: #2563eb;
+  border-bottom: 2px solid;
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 0 28px;
+  padding-bottom: 30px;
+}
+.list a {
+  gap: 16px;
+  border-bottom: 1px solid #dae2eb;
+  min-height: 72px;
+}
+.list img {
+  width: 46px;
+}
+.list a span {
+  margin-right: auto;
+}
+.list b {
+  color: #145699;
+}
+
+.copilot {
+  padding: 24px;
+}
+.copilot > div > b {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+
+@container (aspect-ratio < 1.15) {
+  .headline {
+    top: 5%;
+    bottom: auto;
+    left: 6%;
+    text-shadow: 0 2px 14px #003e69;
+  }
+  .headline h1 {
+    font-size: min(14cqw, 11cqh);
+  }
+  .headline div {
+    display: none;
+  }
+
+  .island {
+    width: min(13.4cqw, 22cqh);
+  }
+  .i0 {
+    left: 10%;
+    top: 31%;
+  }
+  .i1 {
+    left: 30%;
+    top: 72%;
+  }
+  .i2 {
+    left: 50%;
+    top: 31%;
+  }
+  .i3 {
+    left: 70%;
+    top: 72%;
+  }
+  .i4 {
+    left: 90%;
+    top: 31%;
+  }
+  .island strong {
+    font-size: clamp(12px, 2.2cqw, 16px);
+    gap: 2px;
+  }
+  .island strong svg {
+    display: none;
+  }
+  .i0 strong,
+  .i2 strong,
+  .i4 strong {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .b0,
+  .b2 {
+    display: none;
+  }
+  .b1 {
+    left: 88%;
+    top: 10%;
+  }
+  .b3 {
+    left: 15%;
+    top: 85%;
+  }
+}
+@container (width < 650px) {
+  .fleetbar {
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px 0;
+  }
+  .marks,
+  .fleet input {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .directory {
+    padding: 5px 10px;
+    font-size: 14px;
+  }
+  .marks a {
+    height: 38px;
+  }
+  .marks img {
+    width: 25px;
+    height: 25px;
+  }
+  .browsing .fleet {
+    padding-right: 42px;
+  }
+  .filters {
+    gap: 8px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sea:before {
+    animation: none;
+  }
+}
+
+@media (max-width: 740px) {
+  .shell-header nav {
+    gap: 0;
+    scrollbar-width: none;
+  }
+  .shell-header nav a {
+    padding: 0 2px;
+    font-size: clamp(11px, 3.35vw, 15px);
+    letter-spacing: -0.03em;
+  }
+  .brand svg {
+    width: 25px;
+  }
+  .brand {
+    gap: 4px;
+  }
+}
+.picker button {
+  min-width: 36px;
+  display: grid;
+  place-items: center;
+}
+.marks a {
+  flex: 1;
+}
+.buoy {
+  pointer-events: none;
+}
+.buoy a {
+  pointer-events: auto;
+}
+.headline {
+  pointer-events: none;
+}
+.buoy b {
+  font-size: 9px;
+  letter-spacing: -0.05em;
+}
+@container (height < 460px) and (aspect-ratio > 1.15) {
+  .island {
+    width: min(13.4cqw, 24cqh);
+  }
+  .island strong {
+    font-size: 12px;
+  }
+  .headline h1 {
+    font-size: min(5.2cqw, 10cqh);
+  }
+  .headline div,
+  .buoy {
+    display: none;
+  }
+  .fleetbar {
+    min-height: 54px;
+  }
+  .marks a {
+    height: 42px;
+  }
+}
+
+@container (width < 490px) {
+  .island {
+    width: 13.4cqw;
+  }
+  .island strong {
+    font-size: 12px;
+  }
+  .i0 {
+    left: 10%;
+  }
+  .i4 {
+    left: 90%;
+  }
+  .i3 {
+    left: 70%;
+  }
+  .i1 {
+    left: 30%;
+  }
+  .art {
+    margin-bottom: -3px;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "offerlai",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs apps/server/src/apply/check.test.mjs apps/server/src/mock/router.test.ts",
+    "resume:check": "node scripts/resume-check.mjs",
+    "tex:check": "node scripts/tex-check.mjs",
+    "dev": "node apps/server/src/index.ts --dev",
+    "start": "node apps/server/src/index.ts",
+    "typecheck": "tsc -p apps/server && tsc -p apps/web",
+    "build": "npm run build -w apps/web"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "isosurface": "^1.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "5.9"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

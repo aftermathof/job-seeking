@@ -1,0 +1,310 @@
+.rc-chat {
+  width: 100%;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  background: #fff;
+  border-top: 1px solid #d4dfed;
+  color: #1d324d;
+  font:
+    400 14px/1.6 "Plus Jakarta Sans",
+    "LXGW WenKai Screen",
+    sans-serif;
+  container: resume-chat / inline-size;
+}
+.rc-chat .rc-compose,
+.rc-chat .rc-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.rc-chat .rc-compose {
+  margin: 0 2.1% 12px;
+  padding: 5px 6px 5px 10px;
+  background: #fff;
+  border: 1px solid #cbd7e6;
+  border-radius: 7px;
+}
+.rc-chat .rc-compose:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px #2563eb16;
+}
+
+.rc-compose textarea {
+  flex: 1;
+  min-width: 0;
+  field-sizing: content;
+  min-height: 72px;
+  max-height: 32dvh;
+  resize: none;
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  line-height: 1.55;
+  color: inherit;
+  font-family: inherit;
+  font-size: 15px;
+}
+.rc-compose textarea:focus-visible {
+  outline: none;
+}
+.rc-compose textarea::placeholder {
+  color: #536985;
+}
+.rc-chat .rc-compose button,
+.rc-chat .rc-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 36px;
+  min-height: 36px;
+  flex: none;
+  border-radius: 6px;
+  padding: 4px;
+  color: #425977;
+}
+.rc-chat .rc-compose button.rc-send,
+.rc-chat .rc-actions button.rc-apply {
+  background: #1e59cc;
+  color: #fff;
+}
+.rc-chat .rc-actions button.rc-apply {
+  padding-inline: 10px;
+}
+.rc-chat .rc-compose button.rc-send:hover:not(:disabled),
+.rc-chat .rc-actions button.rc-apply:hover:not(:disabled) {
+  background: #18459e;
+  color: #fff;
+}
+.rc-chat svg {
+  width: 17px;
+  height: 17px;
+}
+.rc-chat .rc-log {
+  flex: 1 0 auto;
+  overflow-wrap: anywhere;
+  padding: 18px 20px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.rc-log p {
+  white-space: pre-wrap;
+  margin: 0 0 6px;
+}
+.rc-request {
+  color: #154eae;
+  text-align: right;
+  font-weight: 600;
+}
+.rc-turn {
+  padding-bottom: 4px;
+}
+.rc-turn + .rc-turn {
+  border-top: 1px solid #edf1f7;
+  padding-top: 10px;
+}
+.rc-log small {
+  display: block;
+  font-size: 13px;
+  color: #496079;
+}
+.rc-log small[role="alert"],
+.rc-log small[role="status"] {
+  color: #974506;
+}
+.rc-log small.rc-ok {
+  color: #116544;
+}
+.rc-chat .rc-actions {
+  position: static;
+  padding: 5px 0;
+  background: #fff;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rc-actions small {
+  margin-right: auto;
+}
+.rc-diff {
+  font:
+    400 13px/1.7 "JetBrains Mono",
+    "LXGW WenKai Screen",
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f6f9fd;
+  padding: 8px;
+}
+.rc-diff ins {
+  color: #095635;
+  background: #daf5e5;
+  text-decoration: none;
+}
+.rc-diff del {
+  color: #933709;
+  background: #ffe6d1;
+}
+@container resume-chat (width<425px) {
+  .rc-chat .rc-compose {
+    gap: 0;
+    padding: 5px;
+  }
+
+  .rc-chat .rc-actions {
+    gap: 3px;
+    position: static;
+  }
+  .rc-chat .rc-log {
+    padding-inline: 9px;
+  }
+  .rc-actions small {
+    flex-basis: 100%;
+  }
+}
+
+.rc-chat {
+  background: #f6f9fd;
+  border-top: 1px solid #c7d4e5;
+}
+.rc-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 2.1%;
+  flex: none;
+}
+.rc-heading strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+.rc-heading span {
+  color: #50637a;
+  margin-right: auto;
+  font-size: 13px;
+}
+.rc-heading button {
+  padding: 0;
+  min-width: 36px;
+}
+.rc-body:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-height: max(350px, calc(var(--work-height) * 0.6));
+}
+.rc-chat .rc-log {
+  margin: 0 2.1% 8px;
+  background: white;
+  border: 1px solid #dce3eb;
+  border-radius: 6px;
+}
+@container resume-chat (width<425px) {
+  .rc-heading {
+    gap: 4px;
+  }
+  .rc-heading span {
+    font-size: 12px;
+  }
+}
+
+.rc-chat .rc-empty {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #50637a;
+  gap: 6px;
+}
+.rc-empty strong {
+  color: #223b61;
+  font-size: 18px;
+}
+.rc-empty p {
+  font-size: 14px;
+}
+.rc-heading .rc-return {
+  padding: 0 8px;
+  color: #1f54bd;
+}
+.rc-compose .rc-send {
+  align-self: flex-end;
+}
+@container resume-chat (width < 670px) {
+  .rc-body:not([hidden]) {
+    min-height: max(380px, 72dvh);
+  }
+  .rc-heading strong {
+    font-size: 14px;
+  }
+  .rc-heading .rc-return {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+}
+
+.rc-entry {
+  position: relative;
+}
+.rc-shortcuts {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rc-chat .rc-shortcuts button {
+  color: #174bb7;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #d4dfed;
+  border-radius: 5px;
+}
+.rc-menu {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  column-gap: 12px;
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + 5px);
+  left: 2.1%;
+  width: min(550px, 95.8%);
+  background: white;
+  border: 1px solid #cbd7e6;
+  border-radius: 7px;
+  box-shadow: 0 6px 20px #17203012;
+  overflow: auto;
+  max-height: 40dvh;
+}
+.rs-root .rc-menu button {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  gap: 0 12px;
+  justify-content: start;
+  justify-items: start;
+  width: 100%;
+  text-align: left;
+  padding: 7px 14px;
+}
+.rc-menu code {
+  font:
+    12px/22px "JetBrains Mono",
+    monospace;
+  color: #174bb7;
+}
+.rc-menu span {
+  white-space: normal;
+  font-size: 13px;
+  color: #445773;
+}
+@container resume-chat (width < 545px) {
+  .rc-menu { grid-template-columns: max-content minmax(0, 1fr); }
+  .rc-menu span { grid-column: 1 / -1; }
+}
+.rc-menu [aria-selected="true"],
+.rc-menu button:hover,
+.rc-shortcuts button:hover {
+  background: #edf5ff;
+}

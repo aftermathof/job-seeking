@@ -1,0 +1,446 @@
+.interview {
+  height: 100%;
+  overflow: auto;
+  container-type: inline-size;
+  color: var(--color-ink, #172030);
+  font-weight: 400;
+  line-height: 1.65;
+  background: var(--color-paper, #faf8f3);
+  scrollbar-gutter: stable;
+  --line: #d6dee8;
+  --blue: #174bb7;
+  --muted: #4a5b70;
+}
+.interview * {
+  min-width: 0;
+}
+.iv-shell {
+  width: min(1240px, 90%);
+  margin: auto;
+  padding-bottom: 56px;
+}
+.iv-top,
+.iv-row,
+.iv-inline,
+.iv-actions,
+.iv-dir-shortcuts,
+.iv-badge,
+.interview h3,
+.interview .iv-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iv-row,
+.iv-top {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.iv-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 20px 0 18px;
+  background: #faf8f3f5;
+  border-bottom: 1px solid #b2becc;
+  backdrop-filter: blur(12px);
+}
+.iv-top > div:first-child {
+  flex: 1 1 260px;
+}
+.iv-kicker {
+  font:
+    500 12px/1.4 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+.interview h1,
+.interview h2,
+.interview h3,
+.interview strong {
+  font-family: "Plus Jakarta Sans", "LXGW WenKai Screen", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.interview h1 {
+  font-size: clamp(26px, 3.2cqw, 42px);
+  margin-top: 3px;
+}
+.interview h2 {
+  font-size: clamp(21px, 2.2cqw, 28px);
+}
+.interview h3 {
+  font-size: 17px;
+}
+.interview svg {
+  flex: none;
+}
+.iv-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.interview button:not(:where(.model-picker button)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  border: 1px solid #b0bfd0;
+  background: white;
+  padding: 6px 14px;
+  border-radius: 4px;
+  color: #24395a;
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.interview button:not(:where(.model-picker button)):not(:disabled):hover {
+  background: #edf5ff;
+  border-color: var(--blue);
+}
+.interview button.iv-primary {
+  background: var(--color-ocean);
+  border-color: var(--color-ocean);
+  color: white;
+  padding: 9px 19px;
+}
+.interview button.iv-primary:not(:disabled):hover {
+  background: var(--blue);
+  color: white;
+}
+.interview button.iv-stop {
+  border-color: #df761c;
+  color: #954400;
+}
+.interview
+  :where(input:not([type="range"], [type="checkbox"]), textarea, select):not(
+    :where(.model-picker *)
+  ) {
+  border: 1px solid #c6d0de;
+  border-radius: 4px;
+  background: white;
+  padding: 9px 12px;
+  line-height: 1.55;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  color: #18283b;
+}
+.interview :is(input, textarea)::placeholder {
+  color: #65758b;
+}
+.interview textarea {
+  resize: vertical;
+  display: block;
+  min-height: 115px;
+}
+.interview .iv-row select {
+  width: auto;
+  max-width: min(62%, 340px);
+  font-size: 14px;
+}
+.interview :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-ocean);
+  outline-offset: 2px;
+}
+.iv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(305px, 29%);
+  gap: clamp(22px, 3.4cqw, 48px);
+  padding-top: 24px;
+  align-items: start;
+}
+.iv-main {
+  background: white;
+  border: 1px solid var(--line);
+  padding: clamp(18px, 2.6cqw, 34px);
+}
+.iv-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px 0 24px;
+}
+.interview label:not(:where(.model-picker *)) {
+  font-size: 15px;
+  font-weight: 600;
+  color: #32465a;
+}
+.interview
+  label:not(:where(.model-picker *))
+  :is(input:not([type="checkbox"]), select, textarea) {
+  margin-top: 6px;
+}
+.iv-wide {
+  grid-column: 1/-1;
+}
+.iv-binding,
+.iv-records {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 4px;
+}
+.iv-binding .iv-row:first-child {
+  margin-bottom: 12px;
+}
+.iv-binding .iv-warning .iv-row {
+  margin: 0;
+}
+.iv-binding .iv-warning button {
+  margin-left: auto;
+}
+.iv-badge {
+  background: #e8f7ee;
+  color: #10613c;
+  border-radius: 30px;
+  font-size: 14px;
+  gap: 6px;
+  padding: 4px 12px;
+}
+.iv-caution,
+.iv-warning,
+.interview [role="alert"] {
+  color: #914100;
+  background: #fff4e7;
+}
+.iv-warning,
+.iv-success,
+.interview [role="alert"] {
+  padding: 12px 16px;
+  border-left: 3px solid var(--color-sun);
+  overflow-wrap: anywhere;
+}
+.iv-success {
+  margin-bottom: 20px;
+  background: #eaf8ef;
+  color: #105a36;
+  border-color: var(--color-leaf);
+}
+.iv-warning .iv-check {
+  margin-top: 8px;
+}
+.iv-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--blue);
+}
+.iv-intent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 0;
+  border-block: 1px solid #ffa25c;
+  background: #fff3df;
+  box-shadow: 0 4px 0 #331c0007;
+}
+.iv-intent img {
+  flex: 0 0 auto;
+  width: 29%;
+  max-width: 108px;
+  object-fit: contain;
+}
+.iv-intent h3 {
+  color: #88390a;
+}
+.iv-intent p,
+.iv-history p,
+.iv-path {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.iv-model,
+.iv-destination,
+.iv-history {
+  padding: 18px 0;
+  border-bottom: 1px solid #cbd5df;
+}
+.iv-model .model-picker {
+  margin: 6px 0 0;
+}
+.iv-model .model-panel {
+  max-height: 400px;
+  min-height: 325px;
+}
+.iv-rail button:not(:where(.model-picker button)) {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 5px 10px;
+}
+.iv-rail .iv-model .model-picker button {
+  font-size: 14px;
+  min-height: 38px;
+}
+.iv-destination fieldset {
+  margin-top: 12px;
+}
+.iv-dir-shortcuts {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0;
+}
+.iv-dir-shortcuts button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.iv-folders {
+  background: white;
+  max-height: 180px;
+  overflow: auto;
+  margin-bottom: 10px;
+}
+.iv-folders button:not(:where(.model-picker button)) {
+  justify-content: flex-start;
+  width: 100%;
+  border: none;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.iv-history h3,
+.iv-history input {
+  margin-bottom: 12px;
+}
+.iv-history button:not(:where(.model-picker button)) {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 4px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  padding: 11px 8px;
+}
+.iv-history button[data-current="true"]:not(:where(.model-picker button)) {
+  background: #e9f1ff;
+  border-left: 3px solid var(--color-ocean);
+}
+.iv-history strong {
+  font-size: 16px;
+}
+.iv-history span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.iv-meta {
+  margin-bottom: 22px;
+  color: var(--muted);
+}
+.iv-working {
+  font-size: 15px;
+  color: var(--blue);
+}
+.iv-question h2 {
+  line-height: 1.55;
+  margin: 10px 0 24px;
+  white-space: pre-wrap;
+}
+.iv-question .iv-actions,
+.iv-review h3,
+.iv-records {
+  margin-top: 20px;
+}
+.iv-question .iv-warning {
+  margin-bottom: 12px;
+}
+.iv-main p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+.iv-main details {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.iv-main summary {
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+.iv-main pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    400 14px/1.7 "JetBrains Mono",
+    "LXGW WenKai Screen",
+    monospace;
+  background: #f3f7fb;
+  padding: 14px;
+}
+@container (width<850px) {
+  .iv-shell {
+    width: 92%;
+  }
+  .iv-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 16px;
+  }
+  .iv-top {
+    padding: 12px 0;
+  }
+  .iv-rail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    align-items: start;
+  }
+  .iv-intent {
+    grid-column: 1/-1;
+  }
+  .iv-history {
+    grid-column: 1/-1;
+  }
+}
+@container (width<630px) {
+  .iv-rail,
+  .iv-fields {
+    display: block;
+  }
+  .iv-fields label {
+    display: block;
+    margin-bottom: 14px;
+  }
+  .iv-fields {
+    padding-bottom: 4px;
+  }
+  .iv-row select {
+    margin-left: auto;
+  }
+  .iv-main {
+    padding: 14px;
+  }
+  .iv-top .iv-actions {
+    gap: 6px;
+  }
+  .iv-top button:not(:where(.model-picker button)) {
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+  .iv-top > div:first-child {
+    flex-basis: 145px;
+  }
+  .iv-top h1 {
+    font-size: 23px;
+  }
+  .iv-intent img {
+    max-width: 75px;
+  }
+  .iv-kicker {
+    font-size: 10px;
+  }
+  .iv-badge {
+    font-size: 13px;
+  }
+}
+
+.iv-score{font-size:.7em;color:#174bb7;margin-left:16px;font-variant-numeric:tabular-nums}
