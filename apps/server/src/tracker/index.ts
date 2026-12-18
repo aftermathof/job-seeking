@@ -1,9 +1,25 @@
-import { sendQueued } from "./notify.ts";
+import { configureNotifications, notificationSettings, sendQueued } from "./notify.ts";
 import { Router } from "express";
 import { list, save, db, clean, readState, writeState, setDeadline, setOutcome } from "./store.ts";
 import { platforms, dimensions, type Ratings } from "../../../tracking.ts";
 const router = Router();
 export { router as trackerRouter };
+router.get("/notifications", (_, res) => {
+  try {
+    res.json(notificationSettings());
+  } catch {
+    res.status(500).json({ error: "无法读取本机飞书配置" });
+  }
+});
+router.post("/notifications", (req, res) => {
+  try {
+    const error = configureNotifications(req.body ?? {});
+    if (error) return res.status(400).json({ error });
+    res.json(notificationSettings());
+  } catch {
+    res.status(500).json({ error: "保存失败，请检查 .env.local 文件和写入权限" });
+  }
+});
 router.get("/", (_, res) =>
   res.json({
     rows: list().rows.map((row) => ({

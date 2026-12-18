@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   CalendarDays,
+  Bell,
   ArrowUpDown,
   ArrowUp,
   ArrowDown,
@@ -31,6 +32,7 @@ import { request, useData } from "./api";
 import { navigate } from "../workbench";
 import "./radar.css";
 import { DeadlineEditor } from "./DeadlineEditor";
+import { NotificationSettings } from "./NotificationSettings";
 type Form = Partial<Application>;
 function Position({
   row,
@@ -148,6 +150,7 @@ const stageOrder: readonly Stage[] = [
 ];
 
 export function Radar() {
+  const [notifications, showNotifications] = useState(false);
   const [sort, setSort] = useState<{ column: SortColumn; descending: boolean }>(
     {
       column: "stage",
@@ -313,12 +316,23 @@ export function Radar() {
               撤销移除
             </button>
           )}
+          <button
+            aria-expanded={notifications}
+            onClick={() => {
+              showNotifications(!notifications);
+              document.querySelector(".radar")?.scrollTo(0, 0);
+            }}
+          >
+            <Bell size={17} />
+            飞书机器人
+          </button>
           <button className="primary" onClick={() => edit(blank())}>
             <Plus size={17} />
             记录投递
           </button>
         </div>
       </div>
+      {notifications && <NotificationSettings close={() => showNotifications(false)} />}
       {error && <p role="alert">{error}</p>}
       <span role="status" className="sr-only">
         {issue ? "" : message}
