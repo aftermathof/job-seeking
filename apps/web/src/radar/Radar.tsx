@@ -471,7 +471,10 @@ export function Radar() {
                       ? "公司未通过"
                       : undefined
                 }
-                onClick={() => select(s)}
+                onClick={() => {
+                  select(s);
+                  if (!s) setIds(null);
+                }}
               >
                 {s ? stages[s] : "全部"}
                 <span>
@@ -482,7 +485,7 @@ export function Radar() {
               </button>
             ))}
           </div>
-          {(ids || source || query) && (
+          {(source || query) && (
             <div className="radar-note">
               筛选结果 · {filtered.length} 个岗位
               <button onClick={reset}>清除筛选</button>
