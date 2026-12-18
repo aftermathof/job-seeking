@@ -5,16 +5,17 @@ import { skills } from "../../../asu.ts";
 export const tasks = [...skills.map(s => s.name), "obsidian-markdown"];
 function skill(task: string) {
   if (!tasks.includes(task)) return "";
+  const home = homedir();
+  const vendor = task === "obsidian-markdown" ? "obsidian-skills" : "asu-skills";
   for (const base of [
-    ".agents/skills",
-    ".codex/skills",
-    ".gemini/config/plugins/obsidian/skills",
+    path.join(home, ".agents", "skills"),
+    path.join(home, ".codex", "skills"),
+    path.join(home, ".gemini", "config", "plugins", "obsidian", "skills"),
+    path.resolve(import.meta.dirname, "../../vendor", vendor, "skills"),
   ]) {
     try {
-      return readFileSync(
-        path.join(homedir(), base, task, "SKILL.md"),
-        "utf8",
-      ).slice(0, 22000);
+      const rules = readFileSync(path.join(base, task, "SKILL.md"), "utf8");
+      if (rules.trim()) return rules.slice(0, 22000);
     } catch {}
   }
   return "";

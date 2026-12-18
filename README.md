@@ -66,6 +66,10 @@ npm.cmd start
 - 切换模块默认新开对话。后台回复仍保存到原会话。点击 **历史** 可继续或删除对话。
 - 在简历工坊下方的对话框输入 `/`，可选择 [9 项 ASu 技能](apps/asu.ts)，例如用 `/job-match` 对照职位描述检查简历。
 
+项目内置这 9 项技能的 [`SKILL.md` 指令](apps/server/vendor/asu-skills/skills)，无需另装 ASu-skills。工作台优先读取本机同名技能，找不到可用内容时再读取内置版本。内置指令用于 AI 对话，不包含上游的独立脚本、模板和参考资料。指令来自 [Hisn00w/ASu-skills](https://github.com/Hisn00w/ASu-skills/tree/0426768cd7a3bce1b6722470d2b45290c55094ca)
+
+模拟面试复盘会同时加载 `interview` 和 [`obsidian-markdown`](apps/server/vendor/obsidian-skills/skills/obsidian-markdown/SKILL.md)。即使没有安装 Obsidian 插件，工作台也会使用内置指令，并将生成的 Markdown 复盘保存到 `History/`。内置的 Markdown 指令和语法参考来自 [Obsidian Skills](https://github.com/obsidianmd/obsidian-skills/tree/1.2.3/plugins/obsidian/skills/obsidian-markdown)。
+
 ### 简历编译
 
 仅编译可信的 LaTeX 源码。安装 XeLaTeX、模板所需的宏包和字体。工作台优先使用 `workspace/tools/texlive/bin/windows/xelatex.exe`，也可以通过系统 `PATH` 提供 `xelatex` 和 `synctex`。
