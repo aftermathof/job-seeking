@@ -18,7 +18,7 @@ router.get("/", (_, res) =>
 router.post("/outcome", (req, res) => {
   const { id, previous, outcome } = req.body;
   if (!setOutcome(id, previous, outcome))
-    return res.status(409).json({ error: "面试结果已变更，请刷新后重试。" });
+    return res.status(409).json({ error: "结果已变更，请刷新后重试。" });
   res.sendStatus(204);
 });
 router.post("/deadline", (req, res) => {

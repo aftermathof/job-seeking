@@ -4,6 +4,8 @@ import { request } from "./radar/api";
 import { navigate } from "./workbench";
 import {
   notification,
+  resultRounds,
+  resultSequence,
   stages,
   validOutcome,
   validDeadline,
@@ -19,7 +21,7 @@ const targets: Record<string, number> = {
 };
 const actions: Record<string, string> = {
   "tracker.deadline": "保存截止时间",
-  "tracker.outcome": "保存面试结果",
+  "tracker.outcome": "保存结果",
   "tracker.upsert": "保存进度",
   "mock.start": "打开面试配置",
   "mock.export_obsidian": "归档复盘",
@@ -189,11 +191,11 @@ export async function prepareSuggestion(
     suggestion.preview = "原进度　" + notification(row);
     if (action === "tracker.outcome") {
       const describe = (v: string) =>
-        [...v]
+        [...resultSequence(v)]
           .map((c, i) =>
             c === "O"
               ? "已拿到 Offer"
-              : i + 1 + "面" + (c === "P" ? "通过" : "未通过"),
+              : resultRounds[i] + (c === "P" ? "通过" : "未通过"),
           )
           .join("，") || "未勾选";
       suggestion.preview +=

@@ -40,7 +40,7 @@ if (!db.prepare("PRAGMA table_info(applications)").all().some(c => c.name === "o
 }
 export function setOutcome(id: number, previous: string, outcome: string) {
   if (!Number.isSafeInteger(id) || !validOutcome(previous) || !validOutcome(outcome))
-    throw Error("面试结果无效");
+    throw Error("结果无效");
   return db.prepare("UPDATE applications SET outcome=? WHERE id=? AND outcome=? AND archived=0")
     .run(outcome, id, previous).changes;
 }

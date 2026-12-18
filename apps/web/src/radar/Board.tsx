@@ -36,7 +36,7 @@ function Chart({ columns, edges }: ReturnType<typeof flow>) {
     return (
       <div className="radar-empty">
         <h2>暂无投递</h2>
-        <p>在进度雷达记录第一份投递后，这里会按勾选的面试结果绘制流向。</p>
+        <p>在进度雷达记录第一份投递后，这里会按勾选的结果绘制流向。</p>
       </div>
     );
   const vertices = columns.flat(),
@@ -109,7 +109,7 @@ function Chart({ columns, edges }: ReturnType<typeof flow>) {
           width="100%"
           viewBox={`0 0 ${width} ${height}`}
           style={{ minWidth: width * 0.86 }}
-          aria-label="按面试结果绘制的投递流向"
+          aria-label="按勾选结果绘制的投递流向"
         >
           <defs>
             {edges.map(({ from, to, key }, i) => (
@@ -257,11 +257,11 @@ export function Board() {
             <h2>投递流向</h2>
             <p>
               已投递包含进度雷达中的所有记录。面试轮次、已挂和 Offer
-              仅按展开后勾选的结果统计。
+              仅按岗位展开区的「结果」统计，与当前进度无关。
             </p>
             {rows.length && !chart.edges.length ? (
               <div className="radar-empty">
-                在进度雷达展开岗位，勾选面试结果后即可查看流向。
+                在进度雷达展开岗位，勾选结果后即可查看流向。
               </div>
             ) : (
               <Chart {...chart} />

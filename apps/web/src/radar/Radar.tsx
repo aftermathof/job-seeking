@@ -16,6 +16,8 @@ import {
 import {
   type Application,
   deadlineLabel,
+  resultRounds,
+  resultSequence,
   toggleRound,
   toggleOffer,
   stages,
@@ -634,14 +636,14 @@ export function Radar() {
               {active === r.id && (
                 <div className="radar-detail">
                   <fieldset className="interview-checks" disabled={pending}>
-                    <legend>面试结果</legend>
-                    {["一面", "二面", "三面"].map((name, index) => (
+                    <legend>结果</legend>
+                    {resultRounds.map((name, index) => (
                       <div key={name}>
                         {(["P", "F"] as const).map((result) => (
                           <label key={result}>
                             <input
                               type="checkbox"
-                              checked={r.outcome?.[index] === result}
+                              checked={resultSequence(r.outcome)[index] === result}
                               onChange={() =>
                                 act(
                                   "/outcome",
@@ -654,7 +656,7 @@ export function Radar() {
                                       result,
                                     ),
                                   },
-                                  "面试结果已保存",
+                                  "结果已保存",
                                 )
                               }
                             />

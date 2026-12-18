@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { flow } from "../apps/flow.ts";
-import { today, toggleOffer, toggleRound, validOutcome } from "../apps/tracking.ts";
+import { today, resultSequence, toggleOffer, toggleRound, validOutcome } from "../apps/tracking.ts";
 process.env.NODE_ENV = "test";
 const { db, list, save, writeState } =
   await import("../apps/server/src/tracker/store.ts");
@@ -54,13 +54,35 @@ test("各轮通过进入下一轮，失败从对应轮次流向已挂，三面�
   }
 });
 test("每轮互斥，撤销前序结果同步清除后续结果", () => {
-  assert.equal(toggleRound("",2,"F"),"PPF");
-  assert.equal(toggleRound("PPF",2,"P"),"PPP");
-  assert.equal(toggleRound("PPPO",1,"F"),"PF");
+  assert.equal(toggleRound("",3,"F"),"PPF");
+  assert.equal(toggleRound("PPF",3,"P"),"PPP");
+  assert.equal(toggleRound("PPPO",2,"F"),"PF");
   assert.equal(toggleRound("PPPO",0,"P"),"");
   assert.equal(toggleOffer("PPPO"),"PPP");
   assert.equal(toggleOffer("PPP"),"PPPO");
   for (const bad of ["PFO","FO","PPPF","FP","PPPP",null,5]) assert.equal(validOutcome(bad),false);
+});
+test("简历独立分流，撤销面试保留简历，旧的一面挂仍计入一面", () => {
+  const passed = toggleRound("", 0, "P");
+  const failed = toggleRound(passed, 0, "F");
+  assert.equal(passed, "R");
+  assert.equal(failed, "X");
+  assert.equal(toggleRound(failed, 0, "F"), "");
+  assert.equal(toggleRound("F", 1, "F"), passed);
+  assert.equal(toggleRound(passed, 1, "P"), "P");
+  assert.equal(toggleRound(passed, 1, "F"), "F");
+  assert.equal(toggleRound("PPPO", 0, "F"), failed);
+  assert.equal(toggleOffer("F"), "RO");
+  assert.equal(toggleOffer("RO"), passed);
+  assert.equal(resultSequence("PF"), "PPF");
+  for (const code of ["XO","RF","RP","XF"]) assert.equal(validOutcome(code),false);
+  const {ids,edges}=flow([failed,passed,"F","P","PF","PP","PPF","PPP","PPPO"].map((outcome,id)=>({id,outcome,stage:"offer"})));
+  assert.deepEqual(ids.get("first"),[1,2,3,4,5,6,7,8]);
+  assert.deepEqual(ids.get("rejected"),[0,2,4,6]);
+  assert.deepEqual(ids.get("offer"),[8]);
+  assert.deepEqual(edges.filter(e=>e.to.stage==="rejected").map(e=>[e.key,e.ids]),[
+    ["applied/rejected",[0]],["first/rejected",[2]],["second/rejected",[4]],["third/rejected",[6]]
+  ]);
 });
 test("直接或提前收到 Offer 不虚构额外轮次", () => {
   const {ids}=flow([{id:1,outcome:"O"},{id:2,outcome:"PO"},{id:3,outcome:"PPO"}]);
@@ -76,7 +98,11 @@ test("面试结果独立持久化，保留进度、日期、历史和飞书队�
   const count=()=>db.prepare("SELECT COUNT(*) n FROM notify_logs").get().n;
   const before=count();
   assert.equal(read().outcome,"");
-  assert.equal(setOutcome(row.id,"","PF"),1);
+  assert.equal(setOutcome(row.id,"","X"),1);
+  assert.equal(read().outcome,"X");
+  assert.equal(setOutcome(row.id,"X","R"),1);
+  assert.equal(read().outcome,"R");
+  assert.equal(setOutcome(row.id,"R","PF"),1);
   assert.equal(setOutcome(row.id,"","O"),0);
   assert.throws(()=>setOutcome(row.id,"PF","FF"));
   assert.equal(read().stage,"applied");

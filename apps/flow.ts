@@ -17,6 +17,9 @@ export type Edge = Group & { from: Vertex; to: Vertex };
 
 export function journey(outcome = ""): BoardStage[] {
   const steps: BoardStage[] = ["applied"];
+  if (outcome === "X") return ["applied", "rejected"];
+  if (outcome === "R") return ["applied", "first"];
+  if (outcome === "RO") return ["applied", "first", "offer"];
   const offer = outcome.endsWith("O");
   const failed = outcome.endsWith("F");
   // A pass advances to the next round unless the company already made an offer.

@@ -54,16 +54,29 @@ export function validDeadline(value: unknown): value is string {
 export function deadlineLabel(value: string) {
   return value ? Number(value.slice(5, 7)) + "." + Number(value.slice(8, 10)) + " - " + value.slice(11) : "设置 DDL";
 }
-// Ordered passes (P), optionally followed by one failure (F) or a confirmed offer (O).
+// R/X record screening alone. Existing P/F sequences already imply screening passed.
+export const resultRounds = ["简历", "一面", "二面", "三面"] as const;
 export function validOutcome(value: unknown): value is string {
-  return typeof value === "string" && /^(?:P{0,3}O?|P{0,2}F)$/.test(value);
+  return typeof value === "string" && /^(?:X|RO?|P{0,3}O?|P{0,2}F)$/.test(value);
+}
+// Expand to one character per checkbox row, keeping direct offers independent.
+export function resultSequence(value: string) {
+  if (value === "X") return "F";
+  if (value.startsWith("R")) return "P" + value.slice(1);
+  return value === "" || value === "O" ? value : "P" + value;
+}
+function encodeSequence(sequence: string) {
+  if (sequence === "F") return "X";
+  if (sequence === "P" || sequence === "PO") return "R" + sequence.slice(1);
+  return sequence.replace(/^P/, "");
 }
 export function toggleRound(value: string, round: number, result: "P" | "F") {
   const prefix = "P".repeat(round);
-  return value[round] === result ? prefix : prefix + result;
+  return encodeSequence(resultSequence(value)[round] === result ? prefix : prefix + result);
 }
 export function toggleOffer(value: string) {
-  return value.endsWith("O") ? value.slice(0, -1) : value.replace(/F$/, "") + "O";
+  const sequence = resultSequence(value);
+  return encodeSequence(sequence.endsWith("O") ? sequence.slice(0, -1) : sequence.replace(/F$/, "") + "O");
 }
 export function today(date = new Date()) {
   return [
