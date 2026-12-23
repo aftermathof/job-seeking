@@ -376,60 +376,129 @@
 .flow-metrics {
   display: grid;
   grid-template-columns: repeat(6,minmax(0,1fr));
-  padding: 8px 0 12px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 4px;
+  color: #526782;
 }
-.flow-metrics button + button::before {
-  content:"";
-  position:absolute;
-  left:0;
-  top:22%;
-  bottom:22%;
-  /* A border snaps its thickness once, even at fractional display scales. */
-  width:0;
-  border-left:1px solid #15191f;
-  pointer-events:none;
+.flow-metrics button + button:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  border-left: 1px solid #dfe4e9;
 }
 .flow-metrics button {
-  position:relative;
-  width:100%;
-  padding: 14px 0;
+  position: relative;
+  width: 100%;
   text-align: center;
-  color: #354963;
+  line-height: 1.35;
   opacity: 1;
 }
 .radar-record > .radar-grid {cursor:pointer}
 .radar-record > .radar-grid:hover {background:#f7fbff}
 .flow-metrics strong {
   display: block;
-  font-size: clamp(30px, 4.4cqw, 56px);
-  font-weight: 800;
+  font-size: clamp(33px, 3.8cqw, 51px);
   color: #172030;
-  line-height: 1.25;
+  font-weight: 800;
+  line-height: 1.29;
 }
-.flow-metrics button:nth-child(1) strong {
-  color: #2563eb;
-}
-.flow-metrics button:nth-child(3) strong {
-  color: #cd5209;
-}
+.flow-metrics button:first-child strong {color: #386cc4}
+.flow-metrics button:nth-child(5) strong {color: #ad643e}
 .flow-metrics button:last-child strong,
-.flow-offers h2 {
-  color: #148443;
+.flow-offers h2 {color: #29815e}
+.flow-sheet {
+  border-radius: 15px;
+  border-color: #dfe4e6;
+  padding: 22px clamp(14px,2.3cqw,34px) 0;
 }
-.flow-scroll {
-  overflow: auto;
+.flow-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-.flow-scroll svg {
-  max-height: 510px;
+.flow-heading h2 {font-size: 25px}
+.flow-modes {
+  display: flex;
+  padding: 3px;
+  color: #48607e;
+  background: #f1f5fb;
+  border-radius: 8px;
+  font-size: 14px;
 }
-.flow-scroll g {
-  cursor: pointer;
-  transition: opacity 0.18s;
+.flow-modes button {
+  border-radius: 6px;
+  min-width: 70px;
 }
+.flow-modes button[aria-pressed=true] {
+  background: white;
+  color: #386cc4;
+  box-shadow: 0 1px 3px #50668430;
+}
+.flow-scroll {overflow: auto}
+.flow-graph {
+  display: block;
+  width: 100%;
+  min-width: 890px;
+  font-size: 19px;
+  fill: #32445a;
+}
+.flow-graph g {cursor: pointer}
+.flow-node text {
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.flow-count {font-size: 23px; font-weight: 800; fill: #152d49}
+.flow-offer {fill: #247956}
+.flow-rejected {fill: #ad6037}
+.flow-result {font-size: 22px; font-weight: 800}
+.flow-total {font-size: 36px; font-weight: 800}
+.flow-rate {font-size: 15px; font-weight: 600; fill: #64768a}
+.flow-trace {
+  stroke: white;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 16;
+  opacity: 0;
+  pointer-events: none;
+}
+.flow-link:is(:hover, :focus-visible) .flow-trace {opacity: 1}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-graph g {transition: opacity .25s ease}
+  .flow-link:is(:hover, :focus-visible) .flow-trace {
+    animation: flow-drift 1.3s linear infinite;
+  }
+}
+@keyframes flow-drift {to {stroke-dashoffset: -36}}
 .flow-sheet .radar-status {
   border-top: 1px solid var(--line);
-  padding-bottom: 0;
+  min-height: 55px;
 }
+.flow-sheet .radar-status span:first-child {color: #194eab}
+.flow-breakdown {
+  width: 100%;
+  min-width: 780px;
+  text-align: right;
+  margin: 18px 0;
+}
+.flow-breakdown :is(td, th) {
+  padding: 8px 12px;
+  height: 55px;
+  border-bottom: 1px solid #e1e8f2;
+}
+.flow-breakdown th:first-child {text-align: left}
+.flow-breakdown thead {color: var(--muted);background: #f6f9fe}
+.flow-breakdown td {color: var(--muted)}
+.flow-breakdown button {color: var(--blue);min-width: 36px}
+.flow-breakdown td:nth-child(4) button {color: #247956}
+.flow-breakdown td:nth-child(5) button {color: #ad6037}
+.flow-breakdown button:hover {text-decoration: underline}
+
 .flow-offers button {
   width: 100%;
   padding: 14px 0;
